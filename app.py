@@ -269,34 +269,33 @@ def process_zoom_ocr_attendance(uploaded_files, target_col_letter, selected_leve
 
         is_host = any(h.upper() in raw_trimmed.upper() for h in HOSTS)
 
-        # ---------------------------------------------------------
+            # ---------------------------------------------------------
         # 1. VARIABLE-LENGTH ID CHECK (RAW LINE, SPACES REMOVED)
         # ---------------------------------------------------------
-        matched_id = None
+        # Collect ALL matching IDs on this display line (for 2 people / 2 IDs on 1 device)
+        matched_ids = []
         raw_compact = raw_trimmed.upper().replace(" ", "")
 
         # 1a. Exact ID check against every roster ID
         for v_id in valid_ids:
             v_id_compact = v_id.upper().replace(" ", "")
-            if v_id_compact in raw_compact:
-                matched_id = v_id
-                break
+            if v_id_compact and v_id_compact in raw_compact and v_id not in matched_ids:
+                matched_ids.append(v_id)
 
-        # 1b. O <-> 0 swap fallback (only if no exact match was found)
-        if not matched_id:
-            raw_swapped = raw_compact.replace('O', '0')
-            for v_id in valid_ids:
-                v_id_compact = v_id.upper().replace(" ", "")
-                if v_id_compact.replace('O', '0') in raw_swapped:
-                    matched_id = v_id
-                    break
+        # 1b. O <-> 0 swap fallback (add any additional IDs not already matched)
+        raw_swapped = raw_compact.replace("O", "0")
+        for v_id in valid_ids:
+            v_id_compact = v_id.upper().replace(" ", "")
+            if v_id_compact and v_id_compact.replace("O", "0") in raw_swapped and v_id not in matched_ids:
+                matched_ids.append(v_id)
 
-        if matched_id:
-            if matched_id not in existing_col_values:
-                new_students_count += 1
-                existing_col_values.append(matched_id)
-                regular_updates.append([matched_id])
-            continue  # ID found! Skip cleaning and Steps 2-4 for this line.
+        if matched_ids:
+            for m_id in matched_ids:
+                if m_id not in existing_col_values:
+                    new_students_count += 1
+                    existing_col_values.append(m_id)
+                    regular_updates.append([m_id])
+            continue  # ID(s) found! Skip cleaning and Steps 2-4 for this line.
 
         # Hosts / co-hosts are not students: skip them so they never land in "unmatched"
         if is_host:
