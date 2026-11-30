@@ -44,7 +44,7 @@ LEVEL_CONFIGS = {
 HOSTS = [
     "BOULES Ramzy", "Farida Fayez", "Farah Ashraf", "Judy Hassanien",
     "Parthinia Mazouz", "Nada Wael", "Judi Ziad", "Rivana Aly",
-    "Menna Amr", "Batool Khaled", "Jaidaa Gomaa", "Lobna Mohamed"
+    "Menna Amr", "Batool Khaled", "Jaidaa Gomaa", "Lobna Mohamed", "Khadija Hany"
 ]
 
 # Hosts who are recognised as hosts (so they are skipped, never "unmatched"),
