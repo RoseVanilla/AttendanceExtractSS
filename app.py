@@ -10,8 +10,8 @@ from googleapiclient.discovery import build
 # CONFIGURATION & CONSTANTS
 # ==========================================
 # A-Level Sheet IDs
-A_LEVEL_ATTENDANCE_SHEET_ID = "1taKxfTBnASlDI3dYJEYzFPppkjUr3-zxBgEnlpaigeU"
-A_LEVEL_ROSTER_SHEET_ID = "17ulfV3Ecp-UlHXLOZT4bfKovy7B5FCPZ3efUkdZnM-w"
+A_LEVEL_ATTENDANCE_SHEET_ID = "1WUOsm1eLq0qGvE1SbKBc8CxO09J5FzI642nwwNC2jDE"
+A_LEVEL_ROSTER_SHEET_ID = "1cTFx53zB0avOWboy3prEJMlXKe5MEr0fcJ3cRt3B5Ns"
 
 # O-Level Sheet IDs
 O_LEVEL_ATTENDANCE_SHEET_ID = "1B_HqYmzBzL9LR0WQ_zp30gFcrZvDH3ED5bP6b-jFmT8"
@@ -37,7 +37,7 @@ LEVEL_CONFIGS = {
         "name_col_idx": 1,  # Column B
         "data_start_row": 1,  # Row 2 (0-indexed = 1)
         "attendance_sheet_id": A_LEVEL_ATTENDANCE_SHEET_ID,
-        "attendance_tab_name": None  # Targets Tab 2 (Index 1) or Tab 1
+        "attendance_tab_name": "AL Students List"  # Targets Tab 2 (Index 1) or Tab 1
     }
 }
 
