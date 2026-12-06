@@ -32,12 +32,12 @@ LEVEL_CONFIGS = {
     },
     "A-Level": {
         "roster_sheet_id": A_LEVEL_ROSTER_SHEET_ID,
-        "roster_range": "A1:B1000",
+        "roster_range": "'AL Students List'!A1:B1000",
         "id_col_idx": 0,    # Column A
         "name_col_idx": 1,  # Column B
         "data_start_row": 1,  # Row 2 (0-indexed = 1)
         "attendance_sheet_id": A_LEVEL_ATTENDANCE_SHEET_ID,
-        "attendance_tab_name": "AL Students List"  # Targets Tab 2 (Index 1) or Tab 1
+        "attendance_tab_name": None  # Targets Tab 2 (Index 1) or Tab 1
     }
 }
 
